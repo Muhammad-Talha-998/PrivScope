@@ -66,3 +66,6 @@ Create or reuse a Pages project on the free plan. Set project root to `web`, no 
 - [Cloudflare data processing](https://developers.cloudflare.com/workers-ai/platform/data-usage/)
 
 Original project: Google Skills Arcade Build-a-thon, Evaluator Path. The independent application does not depend on event cloud credentials or claim Google endorsement.
+
+## License
+PrivScope's original source code is licensed under the [MIT License](LICENSE). Bundled Roboto fonts retain their separate license notices.
