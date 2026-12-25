@@ -19,9 +19,14 @@ CATEGORIES = {
     "location": (6,"Location","Use a coarse location only when the task requires it."),
     "organization": (6,"Organization","Remove specific affiliation unless needed for the task."),
     "transaction_id": (11,"Transaction or case reference","Remove transaction identifiers unless submitting to the authenticated support channel."),
+    "record_id": (15,"Personal record identifier","Remove employee, patient, customer, insurance or other identifying record numbers."),
+    "social_handle": (9,"Personal social profile","Remove the profile handle unless the intended audience needs it."),
+    "network_id": (10,"Device or network identifier","Mask device addresses and identifiers unless essential for verified troubleshooting."),
+    "health_information": (20,"Private health information","Share sensitive health details only with an appropriate recipient and when necessary."),
+    "financial_information": (14,"Private financial information","Remove exact personal income, salary, debt or balance unless essential to the intended recipient."),
 }
-SECRET = {"credential","payment_card","national_id","bank_account","address","date_of_birth"}
-QUASI = {"name","location","organization","date_of_birth","address","student_id","user_path"}
+SECRET = {"credential","payment_card","national_id","bank_account","address","date_of_birth","health_information","record_id","financial_information"}
+QUASI = {"name","location","organization","date_of_birth","address","student_id","user_path","social_handle","record_id"}
 ORDER = {"critical":0,"high":1,"medium":2,"low":3,"info":4}
 
 def finding(code, severity, title, signals, explanation, recommendation, docs=None):

@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-Category = Literal["credential","email","phone","payment_card","bank_account","national_id","student_id","name","address","ip_address","user_path","date_of_birth","location","organization","transaction_id"]
+Category = Literal["credential","email","phone","payment_card","bank_account","national_id","student_id","name","address","ip_address","user_path","date_of_birth","location","organization","transaction_id","record_id","social_handle","network_id","health_information","financial_information"]
 Purpose = Literal["public_post","ai_debugging","ai_document_review","support_request","academic_feedback"]
 Recipient = Literal["public","external_ai","verified_support","trusted_collaborator"]
 Alias = Annotated[str,StringConstraints(pattern=r"^[A-Z][A-Z_]{1,29}-[0-9]{3,5}$",max_length=40)]

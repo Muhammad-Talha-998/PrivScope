@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PrivScope: review and minimize sensitive disclosure before sharing with AI, public channels or support.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PrivScope · Local privacy review</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark" aria-hidden="true"><span></span><span></span><span></span></span><div><strong>privscope<span class="accent">.</span></strong><small>ADVANCED REVIEW</small></div></div>
+  <div class="header-right"><a class="button secondary" href="./index.html">Quick Review</a><span class="local-indicator"><i></i> Local processing</span><button id="sample" class="button secondary">Load sample</button><button id="clear" class="button ghost">New review</button></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><h1>Check before you <span>share.</span></h1><p>Find and mask private details in messages, code and logs. Compare up to 12 documents for repeated identifiers.</p></div>
+<aside class="privacy-card"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;color:#0b665b"><path d="M16 2L29 7V16Q29 27 16 34Q3 27 3 16V7Z"/><path d="m10 17 4 4 8-9"/></svg><div><strong>On this device</strong><p>Your text stays in this tab. This edition uses local rules and sends nothing to Gemini.</p></div></aside>
+  </section>
+  <div id="alert" class="notice" role="status" aria-live="polite" hidden></div>
+  
+  <section class="workspace">
+    <div class="left-column">
+      <details class="panel settings"><summary>Sharing settings</summary>
+        
+        <div class="form-grid">
+          <label>Purpose<select id="purpose"><option value="ai_debugging">AI coding / debugging</option><option value="ai_document_review">AI document review</option><option value="academic_feedback">Academic feedback</option><option value="support_request">Support request</option><option value="public_post">Public sharing</option></select></label>
+          <label>Recipient<select id="recipient"><option value="external_ai">External AI assistant</option><option value="public">Public audience</option><option value="verified_support">Verified support channel</option><option value="trusted_collaborator">Trusted collaborator</option></select></label>
+        </div>
+        <label class="mode-label">Alias strategy<select id="link-mode"><option value="isolated">Isolate aliases between documents</option><option value="consistent">Preserve cross-document relationships</option></select></label>
+        <p class="hint" id="mode-hint">Document-isolated aliases reduce obvious linking across exported documents while retaining structure within each document.</p>
+        <div id="retention" class="retention" hidden><strong>Optional retention</strong><p class="hint">Retain only fields that are necessary for this specific recipient and task.</p><div id="retain-options" class="checks"></div></div>
+      </details>
+      <section class="panel edit-panel">
+        <div class="panel-head"><div><div class="kicker">INPUT</div><h2>Your documents <span id="bundle-count" class="counter">0 / 12</span></h2></div><div class="row-actions"><button class="button secondary small" id="add-document">+ Document</button><button class="button secondary small" id="import-button">Import text</button><input id="file-input" type="file" accept=".txt,.md,.log,.csv,.json,.cpp,.c,.h,.py,.js,.ts,.sql,.xml,.yaml,.yml,.java,.cs,.go,.rs" multiple hidden></div></div>
+        <div id="doc-tabs" class="doc-tabs" role="list" aria-label="Documents"></div>
+        <div class="form-grid editor-meta"><label>Local title<input id="doc-title" maxlength="120" placeholder="Untitled document"></label><label>Type<select id="doc-kind"><option value="text">Text</option><option value="code">Code</option><option value="log">Log</option><option value="data">Data</option></select></label></div>
+        <label for="source-text" class="editor-label">Original text <span id="char-count">0 characters</span></label>
+        <textarea id="source-text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Paste a message, log, code snippet or document here…" aria-label="Original document content"></textarea>
+        <div class="manual-row"><select id="annotation-category" aria-label="Manual annotation category"></select><button id="mark-selection" class="button secondary small">Mask selected text</button><button id="clear-marks" class="button ghost small">Clear marks</button></div>
+        <div class="meta-row"><span id="manual-count" class="hint">No manual annotations</span><button id="remove-doc" class="button danger small">Remove document</button></div>
+        <button id="analyze" class="button primary full">Review privacy <span aria-hidden="true">→</span></button>
+        <p class="hint">Import UTF-8 text files only. Select missed details and use “Mask selected text” before reviewing again. Editing the text clears manual marks.</p>
+      </section>
+    </div>
+    <div class="right-column" id="results">
+      <section class="panel metrics-panel">
+        <div class="panel-head"><div><div class="kicker">EXPOSURE</div><h2>Exposure overview</h2></div><span id="verdict" class="pill neutral">Awaiting review</span></div>
+        <div class="score-grid">
+          <div class="metric"><span>Before masking</span><strong id="before-score">—</strong><progress id="before-meter" max="100" value="0" aria-label="Original exposure"></progress></div>
+          <div class="metric after"><span>After masking</span><strong id="after-score">—</strong><progress id="after-meter" max="100" value="0" aria-label="Residual exposure"></progress></div>
+        </div>
+        <div class="stat-grid"><div><strong id="occurrences">—</strong><span>Details found</span></div><div><strong id="masked-count">—</strong><span>Details masked</span></div><div><strong id="links-count">—</strong><span>Shared identifiers</span></div></div>
+        <p class="hint">Higher scores mean more detected risk. Even a score of 0 can miss private details. Check the preview before sharing.</p>
+      </section>
+      <a class="jump" href="#release-panel" hidden id="jump">View masked text ↓</a><section class="panel graph-panel">
+        <div class="panel-head"><div><div class="kicker">CROSS-DOCUMENT</div><h2>Exposure map</h2></div><span id="graph-count" class="counter">0 links</span></div>
+        <div id="graph-empty" class="empty">Review a bundle to reveal repeated identifiers and contextual combinations.</div>
+        <div id="exposure-map" class="exposure-map"></div>
+      </section>
+      <section class="panel finding-panel">
+        <div class="panel-head"><div><div class="kicker">EVIDENCE</div><h2>Review findings</h2></div><select id="filter" aria-label="Filter findings"><option value="all">All findings</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Review</option><option value="info">Informational</option></select></div>
+        <div id="findings" class="findings"><div class="empty">No reviewed evidence yet.</div></div>
+      </section>
+    </div>
+  </section>
+  <section class="panel release" id="release-panel">
+    <div class="panel-head"><div><div class="kicker">OUTPUT</div><h2>Sanitized preview</h2><p class="hint">Inspect the real output. Aliases replace detected spans, while other characters remain unchanged.</p></div><span id="review-progress" class="pill neutral">0 / 0 reviewed</span></div>
+    <div class="preview-controls"><label>Document<select id="preview-doc" aria-label="Sanitized document"></select></label><label class="check-label"><input id="reviewed" type="checkbox" disabled> I reviewed this original and sanitized output</label></div>
+    <pre id="preview" class="preview">Run an exposure review to generate the sanitized output.</pre>
+    <div class="export-row"><button class="button primary" id="copy" disabled>Copy sanitized text</button><button class="button secondary" id="download" disabled>Download bundle</button><button class="button secondary" id="receipt" disabled>Export integrity receipt</button></div>
+    <p id="export-status" class="hint" aria-live="polite">Review every document before copying or exporting sanitized content.</p>
+  </section>
+  
+  <section class="panel limitations-panel"><div class="panel-head"><h2>Review boundaries</h2></div><ul id="limitations"><li>Pattern matching cannot establish de-identification or legal compliance. Always inspect the originals and the proposed output.</li><li>No identities are looked up, and no policies are enforced on external tools.</li></ul></section>
+</main>
+<footer class="footer"><span>PrivScope V3 · Local engine 1.1</span><span><a href="https://github.com/Muhammad-Talha-998/PrivScope" target="_blank" rel="noopener noreferrer">Standalone project on GitHub ↗</a></span></footer>
+<script type="module" src="./ui.mjs"></script>
+</body>
+</html>

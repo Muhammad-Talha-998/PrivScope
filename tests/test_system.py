@@ -39,6 +39,22 @@ class ApiTests(unittest.TestCase):
             for k in ('verdict','before_index','after_index','linked_aliases','residual_linked_aliases','category_counts'):
                 self.assertEqual(actual[k],bundle['assessment'][k],k)
             self.assertEqual([f['id'] for f in actual['findings']],[f['id'] for f in bundle['assessment']['findings']])
+    def test_expanded_category_browser_backend_agreement(self):
+        script = """
+        import {scanBundle} from './privscope/static/core.mjs';
+        const docs=[{text:'Employee ID: EMP-0042; My salary is PKR 50,000. Diagnosis: fictional condition'},
+                    {text:'EMP-0042 completed a task. My Instagram handle is @fictional_user. MAC: 02:00:00:00:00:01'}];
+        console.log(JSON.stringify(scanBundle(docs)));
+        """
+        bundle=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=ROOT))
+        r=self.client.post('/api/assess',json=bundle['metadata'])
+        self.assertEqual(r.status_code,200,r.text)
+        actual=r.json()['assessment']
+        for k in ('verdict','before_index','after_index','category_counts','linked_aliases','total_occurrences'):
+            self.assertEqual(actual[k],bundle['assessment'][k],k)
+        self.assertNotIn('EMP-0042',r.text)
+        self.assertNotIn('50,000',r.text)
+
     def test_rejected_payload_never_echoed(self):
         for extra in ({'raw':'private-input'},{'use_ai':True,'consent':False}):
             r=self.client.post('/api/assess',json=REQUEST|extra)

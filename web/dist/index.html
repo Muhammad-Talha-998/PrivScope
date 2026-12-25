@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>PrivScope | Privacy Review</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="description" content="Review your draft before sharing with local-first privacy protection.">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+ <link rel="icon" href="./mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./quick.css">
+</head>
+<body>
+ <main class="wrap">
+  <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+  <div class="header">
+    <div class="eyebrow">PrivScope | Privacy Review</div>
+    <div class="badge"><div class="badge-inner" aria-hidden="true">&#128269;</div></div>
+    <h1>PrivScope</h1>
+    <p>Check privacy before sharing. Let PrivScope give you a second look.</p>
+  </div>
+  <div class="card">
+    <textarea id="draft" placeholder="Who will read your message? Paste your draft here." aria-label="Your draft" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto"></textarea>
+    <button type="button" id="review"><span id="btnLabel">Review my draft</span></button>
+    <p id="error" role="alert" class="error" hidden></p>
+  </div>
+  <section class="card" id="results" aria-live="polite" hidden>
+    <h3>Sharing readiness</h3>
+    <div class="score" id="score">--/100</div><span id="verdict" hidden></span>
+    <p id="summary"></p>
+    <h3>What to review</h3>
+    <ul id="findings"></ul>
+    <h3>Suggested rewrite</h3>
+    <pre><code id="output" dir="auto"></code></pre>
+    <p class="hint" id="local-method">Local estimate and rule-based review. Inspect the result before sharing.</p>
+    <details id="masked-original-details" hidden><summary>View exact masked draft</summary><pre id="masked-original" dir="auto"></pre></details>
+    <label class="confirm"><input type="checkbox" id="confirm"> I reviewed the proposed output for missed details.</label>
+    <button id="copy" type="button" class="secondary" disabled>Copy rewrite</button> <span id="copystatus" role="status"></span>
+    <details class="ai-option" id="ai-option">
+      <summary>Optional AI-assisted rewrite</summary>
+      <p class="hint">When enabled, Gemma 4 runs on Cloudflare. Only the exact masked draft below, selected audience and detected category names are sent. Masked text can still include missed information. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener noreferrer">Data handling</a></p>
+      <pre id="ai-input" dir="auto"></pre>
+      <label class="confirm"><input type="checkbox" id="ai-consent"> I inspected this masked text and agree to send it to the AI service.</label>
+      <button class="secondary" type="button" id="ai-submit" disabled>Request AI rewrite</button>
+      <p id="ai-status" class="hint" role="status"></p>
+      <div id="ai-result" hidden>
+        <h3>AI-assisted review</h3><p id="ai-score"></p><p id="ai-summary"></p><h3>AI findings</h3><ul id="ai-findings"></ul><h3>AI suggested rewrite</h3>
+        <pre id="ai-output" dir="auto"></pre>
+        <label class="confirm"><input type="checkbox" id="ai-confirm"> I independently verified this proposed rewrite.</label>
+        <button class="secondary" id="ai-copy" type="button" disabled>Copy AI rewrite</button> <span id="ai-copy-status" role="status"></span>
+      </div>
+    </details>
+  </section>
+ </main>
+ <footer class="extra-wrap">
+   <nav class="extra-nav"><a href="./advanced.html">Advanced review</a><a href="#options">Review options</a><a href="https://github.com/Muhammad-Talha-998/PrivScope" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+   <details id="options"><summary>Review options &amp; privacy</summary>
+    <div class="options"><label for="audience">Who will read this?</label><select id="audience"><option value="public">Public audience</option><option value="ai">AI assistant</option><option value="support">Verified support</option><option value="academic">Academic / trusted recipient</option></select>
+    <div class="tools"><button id="example" type="button" class="text-button">Load example</button><button id="clear" type="button" class="text-button">Clear</button><span id="count">0 / 3,500</span><span id="manual-count"></span></div>
+    <details class="manual"><summary>Mask a detail manually</summary><p>Select text in the draft, then choose the category.</p><div class="manual-actions"><select id="category" aria-label="Sensitive detail category"></select><button class="secondary" id="mark" type="button">Mask selection</button><button class="text-button" id="clear-marks" type="button">Clear marks</button></div></details>
+    <p>Local review keeps your draft on your device. The enhanced local reviewer uses multilingual patterns, contextual risk checks and conservative prose editing. It is not a trained language model and may miss unlabelled names, indirect clues and unusual formats. Readiness is a heuristic and differs from Advanced Review’s exposure score. AI is optional, only receives user-inspected masked text and never guarantees privacy.</p></div>
+   </details>
+ </footer>
+ <script type="module" src="./quick.mjs"></script>
+</body>
+</html>

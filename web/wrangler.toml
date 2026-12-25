@@ -1,0 +1,7 @@
+name = "privscope-review"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-24"
+[vars]
+PRIVSCOPE_AI_ENABLED = "0"
+[ai]
+binding = "AI"
